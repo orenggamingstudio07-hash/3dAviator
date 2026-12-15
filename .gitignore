@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+target/
+build/
+dist/
+.mvn/wrapper/maven-wrapper.jar
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
