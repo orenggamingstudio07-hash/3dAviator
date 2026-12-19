@@ -10,6 +10,7 @@ interface BetControlPanelProps {
   multiplier: number;
   activeBet?: BetRecord;
   balance: number;
+  currencySymbol?: string;
   collapsible?: boolean;
   collapsed?: boolean;
   onToggleCollapse?: () => void;
@@ -26,6 +27,7 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
   multiplier,
   activeBet,
   balance,
+  currencySymbol = CURRENCY,
   collapsible = false,
   collapsed = false,
   onToggleCollapse,
@@ -246,7 +248,7 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
           {btnAmount ? (
             <span className="text-[13px] font-semibold leading-tight tabular-nums mt-0.5">
               {btnAmount}
-              <span className="text-[10px] font-medium opacity-85 ml-1">{CURRENCY}</span>
+              <span className="text-[10px] font-medium opacity-85 ml-1">{currencySymbol}</span>
             </span>
           ) : (
             <span className="text-[10px] font-medium opacity-90 mt-0.5">{btnNote}</span>

@@ -33,11 +33,7 @@ export const SOCKET_URL = resolveUrl(
   import.meta.env.VITE_SOCKET_URL as string | undefined,
   'http://localhost:5001'
 );
-export const CURRENCY = import.meta.env.VITE_CURRENCY_SYMBOL || '₹';
-export const ADMIN_URL = resolveUrl(
-  import.meta.env.VITE_ADMIN_URL as string | undefined,
-  'http://localhost:5174'
-);
+export const CURRENCY = '₹';
 
 export async function apiFetch<T>(
   path: string,

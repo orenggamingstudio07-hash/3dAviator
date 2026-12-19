@@ -9,6 +9,7 @@ interface BetsSidebarProps {
   topWins: BetRecord[];
   previousHandBets: BetRecord[];
   onLoadPreviousHand: () => void;
+  currencySymbol?: string;
   className?: string;
 }
 
@@ -18,6 +19,7 @@ export const BetsSidebar: React.FC<BetsSidebarProps> = ({
   topWins,
   previousHandBets,
   onLoadPreviousHand,
+  currencySymbol = CURRENCY,
   className = 'h-[420px]',
 }) => {
   const [tab, setTab] = useState<'all' | 'my' | 'top'>('all');
@@ -85,9 +87,9 @@ export const BetsSidebar: React.FC<BetsSidebarProps> = ({
       {/* Column Headers matching Player | Bet | X | Win */}
       <div className="grid grid-cols-[1.25fr_0.9fr_0.65fr_0.85fr] px-3 py-1.5 text-[11px] font-medium text-zinc-500">
         <span>Player</span>
-        <span className="text-right">Bet {CURRENCY}</span>
+        <span className="text-right">Bet {currencySymbol}</span>
         <span className="text-center">X</span>
-        <span className="text-right">Win {CURRENCY}</span>
+        <span className="text-right">Win {currencySymbol}</span>
       </div>
 
       {/* Bets List */}

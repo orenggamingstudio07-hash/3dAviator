@@ -3,7 +3,6 @@ import { io, type Socket } from 'socket.io-client';
 import {
   ArrowLeft,
   Coins,
-  ExternalLink,
   LogOut,
   Volume2,
   VolumeX,
@@ -11,7 +10,6 @@ import {
   X,
 } from 'lucide-react';
 import {
-  ADMIN_URL,
   CURRENCY,
   mapRawBet,
   mapRawHistoryEntry,
@@ -755,6 +753,7 @@ export function App() {
           topWins={topWins}
           previousHandBets={previousHandBets}
           onLoadPreviousHand={handleLoadPreviousHand}
+          currencySymbol={activeCurrencySym}
           className="h-full"
         />
       </div>
@@ -822,6 +821,7 @@ export function App() {
               multiplier={multNum}
               activeBet={activeSlotBets[1]}
               balance={user ? Number(user.balance) : 0}
+              currencySymbol={activeCurrencySym}
               onPlaceBet={handlePlaceBet}
               onCancelBet={handleCancelBet}
               onCashout={handleCashout}
@@ -832,6 +832,7 @@ export function App() {
               multiplier={multNum}
               activeBet={activeSlotBets[2]}
               balance={user ? Number(user.balance) : 0}
+              currencySymbol={activeCurrencySym}
               collapsible
               collapsed={secondPanelCollapsed}
               onToggleCollapse={() => setSecondPanelCollapsed((c) => !c)}
@@ -850,6 +851,7 @@ export function App() {
             topWins={topWins}
             previousHandBets={previousHandBets}
             onLoadPreviousHand={handleLoadPreviousHand}
+            currencySymbol={activeCurrencySym}
             className="h-[380px]"
           />
         </section>
@@ -950,6 +952,7 @@ export function App() {
               topWins={topWins}
               previousHandBets={previousHandBets}
               onLoadPreviousHand={handleLoadPreviousHand}
+              currencySymbol={activeCurrencySym}
               className="flex-1 min-h-0"
             />
           </div>
@@ -1003,15 +1006,6 @@ export function App() {
                 <LogOut className="w-3.5 h-3.5" /> Sign Out
               </button>
             )}
-
-            <a
-              href={ADMIN_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-[#E5092B]/20 border border-[#E5092B]/40 text-xs font-bold text-[#ff4d6d] hover:bg-[#E5092B]/30"
-            >
-              Open Admin Control Panel <ExternalLink className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
       )}
